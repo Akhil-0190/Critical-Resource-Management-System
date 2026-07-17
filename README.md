@@ -143,16 +143,6 @@ Power BI dashboard development was completed by another team member.
 
 ---
 
-## Future Improvements
-
-- Support real-time data ingestion.
-- Improve forecasting accuracy with additional operational data.
-- Add monitoring and logging for pipeline execution.
-- Deploy the analytics pipeline as a cloud-hosted service.
-- Extend dashboard capabilities with additional operational metrics.
-
----
-
 ## Acknowledgements
 
 This project was developed collaboratively as part of the **Informatica Integration for AI/GenAI Hackathon 2025**.
