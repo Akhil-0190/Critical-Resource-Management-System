@@ -1,6 +1,6 @@
 # Critical Resource Management System
 
-Prototype developed for the **Informatica Integration for AI/GenAI Hackathon 2025**, demonstrating an enterprise resource management pipeline integrating Informatica Intelligent Cloud Services (IICS), Python, Snowflake, LLM-powered analytics, and Power BI.
+Prototype developed for the **Informatica Integration for AI/GenAI Hackathon 2025**, showcasing an enterprise resource management pipeline integrating Informatica Intelligent Cloud Services (IICS), Python, Snowflake, LLM-powered analytics, and Power BI.
 
 ---
 
@@ -60,7 +60,7 @@ This project demonstrates how enterprise data integration, cloud storage, and LL
 
 This repository contains the Python scripts developed for the analytics layer of the project.
 
-The complete solution also included:
+The complete solution additionally included:
 
 - Informatica Intelligent Cloud Services (IICS) taskflows and orchestration
 - ETL mappings and transformations
@@ -112,7 +112,7 @@ Power BI dashboard development was completed by another team member.
 
 - Snowflake
 
-### AI
+### AI Services
 
 - OpenAI API
 
@@ -136,7 +136,7 @@ Power BI dashboard development was completed by another team member.
 
 ## Engineering Highlights
 
-- Designed an end-to-end enterprise analytics workflow integrating ETL, cloud storage, AI, and business intelligence.
+- Designed an end-to-end analytics workflow integrating enterprise ETL, Snowflake, LLM-powered analytics, and Power BI.
 - Used IICS as the orchestration layer to automate execution of Python analytics pipelines.
 - Generated operational insights using LLM inference on processed resource data.
 - Persisted generated insights back into Snowflake for downstream reporting and visualization.
