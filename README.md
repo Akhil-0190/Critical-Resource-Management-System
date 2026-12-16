@@ -10,15 +10,7 @@ The Critical Resource Management System is an enterprise analytics prototype des
 
 The complete solution uses **Informatica Intelligent Cloud Services (IICS)** as the orchestration layer. IICS executes the Python data generation scripts, performs ETL processing, loads processed data into Snowflake, triggers post-session AI scripts, and makes the generated insights available for visualization through Power BI.
 
-This repository primarily contains the Python components developed as part of the complete solution.
-
----
-
-## Problem Statement
-
-Organizations often manage critical resources across disconnected systems, making it difficult to monitor utilization, identify abnormal patterns, and make informed operational decisions.
-
-This project demonstrates how enterprise data integration, cloud storage, and LLM-assisted analytics can be combined into a single automated workflow for resource monitoring and business intelligence.
+This repository contains the Python data generation and analytics components of the architecture.
 
 ---
 
@@ -56,69 +48,47 @@ This project demonstrates how enterprise data integration, cloud storage, and LL
 
 ---
 
-## Repository Scope
-
-This repository contains the Python scripts developed for the analytics layer of the project.
-
-The complete solution additionally included:
-
-- Informatica Intelligent Cloud Services (IICS) taskflows and orchestration
-- ETL mappings and transformations
-- Snowflake data storage
-- Power BI dashboards
-
-These enterprise components are not fully represented in this repository.
-
----
-
-## My Contributions
-
-This project was developed collaboratively by a three-member team.
-
-My primary responsibilities included:
-
-- Designing the overall solution architecture.
-- Developing the Python data generation scripts.
-- Building AI scripts for forecasting, anomaly detection, and insight generation.
-- Designing the workflow orchestrated through Informatica Intelligent Cloud Services (IICS).
-- Integrating Python analytics with Snowflake.
-
-Power BI dashboard development was completed by another team member.
-
----
-
 ## Key Features
 
-- Automated enterprise data pipeline
-- Resource utilization forecasting
-- Anomaly detection
-- LLM-generated operational insights
+- Automated enterprise data pipeline orchestrated via Informatica IICS
+- Synthetic resource dataset generation and daily incremental updates (`Water Tank`, `Fuel`, `Electricity`, `Food Supplies`, `Medical Kits`)
+- Resource utilization forecasting, replenishment logging, and anomaly detection
+- LLM-generated operational insights written back to Snowflake (`AI_FORECASTS`, `REPLENISHMENT_LOG`, `ANOMALY_LOG`)
 - Interactive Power BI dashboards
-- End-to-end workflow orchestration using Informatica IICS
 
 ---
 
 ## Technology Stack
 
-### Programming
+- **Programming & Analytics:** Python, Pandas, SQLAlchemy
+- **Enterprise Orchestration:** Informatica Intelligent Cloud Services (IICS)
+- **Cloud Data Warehouse:** Snowflake (`snowflake-connector-python`)
+- **AI Services:** Azure OpenAI via LangChain (`langchain-openai`, `langchain-community`)
+- **Visualization:** Power BI
 
-- Python
+---
 
-### Enterprise Integration
+## Getting Started
 
-- Informatica Intelligent Cloud Services (IICS)
+```bash
+git clone https://github.com/Akhil-0190/Critical-Resource-Management-System.git
+cd Critical-Resource-Management-System
 
-### Data Storage
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
 
-- Snowflake
+# 1. Generate or append synthetic resource data locally
+python final_data_generation.py
+python final_data_updation.py
 
-### AI Services
+# 2. Configure credentials before running the Snowflake + Azure OpenAI script
+cp .env.example .env
+python AI/final_forecasting.py
+```
 
-- OpenAI API
-
-### Visualization
-
-- Power BI
+> **Note on Redacted Templates:** Domain-specific SQL context queries and LLM prompt templates inside `AI/final_forecasting.py` are intentionally redacted in this public repository. Configure `FORECAST_SQL_QUERY`, `FORECAST_SYSTEM_PROMPT`, and `FORECAST_USER_PROMPT` in `.env` (or inline) to run live forecasting against Snowflake.
 
 ---
 
@@ -126,23 +96,24 @@ Power BI dashboard development was completed by another team member.
 
 ### Dashboard Overview
 
-![](https://github.com/Akhil-0190/critical-resource-management/blob/main/image1.png)
+![Dashboard Overview 1](image1.png)
 
-![](https://github.com/Akhil-0190/critical-resource-management/blob/main/image2.png)
+![Dashboard Overview 2](image2.png)
 
 ---
 
-## Engineering Highlights
+## Repository Scope
 
-- Designed an end-to-end analytics workflow integrating enterprise ETL, Snowflake, LLM-powered analytics, and Power BI.
-- Used IICS as the orchestration layer to automate execution of Python analytics pipelines.
-- Generated operational insights using LLM inference on processed resource data.
-- Persisted generated insights back into Snowflake for downstream reporting and visualization.
+This repository contains the Python scripts developed for the data generation and AI analytics layer. The external enterprise components (Informatica IICS taskflows/mappings, Snowflake tables, and Power BI `.pbix` dashboards) are orchestrated outside this repository.
 
 ---
 
 ## Acknowledgements
 
-This project was developed collaboratively as part of the **Informatica Integration for AI/GenAI Hackathon 2025**.
+Developed collaboratively for the **Informatica Integration for AI/GenAI Hackathon 2025**.
 
-My contributions focused on solution architecture, Python development, analytics pipeline implementation, and AI integration.
+---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

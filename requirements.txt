@@ -1,0 +1,7 @@
+pandas
+sqlalchemy
+snowflake-connector-python
+snowflake-sqlalchemy
+langchain-community
+langchain-openai
+python-dotenv

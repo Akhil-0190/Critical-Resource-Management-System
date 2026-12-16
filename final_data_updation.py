@@ -75,6 +75,8 @@ def append_data_to_existing_file(existing_file):
     new_data_df.to_csv(existing_file, mode="a", header=False, index=False)
     print(f"Appended {len(new_data_df)} new records to '{existing_file}'.")
 
+import sys
+
 # Run the script
-existing_file = "D:\\college\\informatica2025\\resource_data.csv"  # Existing data file
+existing_file = sys.argv[1] if len(sys.argv) > 1 else "resource_data.csv"
 append_data_to_existing_file(existing_file)

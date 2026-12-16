@@ -58,7 +58,10 @@ def generate_realistic_mock_data():
 
     return pd.DataFrame(data)
 
+import sys
+
 # Generate and save mock data
+output_file = sys.argv[1] if len(sys.argv) > 1 else "resource_data.csv"
 mock_data = generate_realistic_mock_data()
-mock_data.to_csv("final_critical_resource_data.csv", index=False)
-print("Final mock data saved as 'final_critical_resource_data.csv'.")
+mock_data.to_csv(output_file, index=False)
+print(f"Final mock data saved as '{output_file}'.")
